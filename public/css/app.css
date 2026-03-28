@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+
+/* ─── Design System — OKLCH Color Variables ─────────────────── */
+:root {
+  --background:           oklch(1 0 0);
+  --foreground:           oklch(0.145 0 0);
+  --card:                 oklch(1 0 0);
+  --card-foreground:      oklch(0.145 0 0);
+  --primary:              oklch(0.205 0 0);
+  --primary-foreground:   oklch(0.985 0 0);
+  --secondary:            oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted:                oklch(0.97 0 0);
+  --muted-foreground:     oklch(0.556 0 0);
+  --accent:               oklch(0.97 0 0);
+  --accent-foreground:    oklch(0.205 0 0);
+  --destructive:          oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border:               oklch(0.922 0 0);
+  --input:                oklch(0.922 0 0);
+  --ring:                 oklch(0.708 0 0);
+  --radius:               0.625rem;
+  --sidebar-width:        16rem; /* 256px */
+}
+
+.dark {
+  --background:           oklch(0.145 0 0);
+  --foreground:           oklch(0.985 0 0);
+  --card:                 oklch(0.205 0 0);
+  --card-foreground:      oklch(0.985 0 0);
+  --primary:              oklch(0.922 0 0);
+  --primary-foreground:   oklch(0.205 0 0);
+  --secondary:            oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted:                oklch(0.269 0 0);
+  --muted-foreground:     oklch(0.708 0 0);
+  --accent:               oklch(0.269 0 0);
+  --accent-foreground:    oklch(0.985 0 0);
+  --destructive:          oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border:               oklch(1 0 0 / 10%);
+  --input:                oklch(1 0 0 / 15%);
+  --ring:                 oklch(0.556 0 0);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────── */
+*, *::before, *::after {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Almarai', sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Almarai', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--muted-foreground); border-radius: 3px; opacity: 0.5; }
+::-webkit-scrollbar-thumb:hover { background: var(--foreground); }
+
+/* ─── Reusable Component Layers ──────────────────────────────── */
+@layer components {
+
+  /* Card */
+  .card {
+    @apply rounded-lg border bg-[var(--card)] text-[var(--card-foreground)] p-4;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium
+           transition-all duration-150 focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-default {
+    @apply btn bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 px-4 py-2;
+  }
+  .btn-destructive {
+    @apply btn bg-[var(--destructive)] text-[var(--destructive-foreground)] hover:opacity-90 px-4 py-2;
+  }
+  .btn-outline {
+    @apply btn border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]
+           hover:text-[var(--accent-foreground)] px-4 py-2;
+  }
+  .btn-secondary {
+    @apply btn bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 px-4 py-2;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] px-2 py-2;
+  }
+  .btn-link {
+    @apply btn text-[var(--primary)] underline-offset-4 hover:underline p-0;
+  }
+  .btn-sm   { @apply h-8  text-xs px-3; }
+  .btn-lg   { @apply h-10 text-base px-6; }
+  .btn-icon { @apply h-9 w-9 p-0; }
+
+  /* Form Inputs */
+  .form-input {
+    @apply w-full rounded-lg border border-[var(--input)] bg-[var(--background)]
+           px-3 py-2 text-sm text-[var(--foreground)]
+           placeholder:text-[var(--muted-foreground)]
+           focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-transparent
+           transition-all duration-150;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-[var(--foreground)] mb-1;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-default     { @apply badge bg-[var(--secondary)] text-[var(--secondary-foreground)]; }
+  .badge-success     { @apply badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400; }
+  .badge-warning     { @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400; }
+  .badge-destructive { @apply badge bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400; }
+  .badge-info        { @apply badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400; }
+
+  /* Alert boxes */
+  .alert       { @apply rounded-lg p-3 text-sm flex items-start gap-2; }
+  .alert-error { @apply alert bg-red-50 text-red-700 dark:bg-red-900/10 dark:text-red-400; }
+  .alert-success { @apply alert bg-green-50 text-green-700 dark:bg-green-900/10 dark:text-green-400; }
+  .alert-warning { @apply alert bg-orange-50 text-orange-700 dark:bg-orange-950/20 dark:text-orange-400; }
+  .alert-info  { @apply alert bg-blue-50 text-blue-700 dark:bg-blue-900/10 dark:text-blue-400; }
+
+  /* Sidebar nav item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]
+           transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply sidebar-item bg-[var(--primary)]/10 text-[var(--primary)]
+           border-r-4 border-[var(--primary)] font-bold rounded-r-none;
+  }
+
+  /* Glassmorphism card (sidebar footer) */
+  .glass-card {
+    @apply rounded-xl border border-[var(--primary)]/20 p-4 backdrop-blur-sm
+           bg-gradient-to-br from-[var(--primary)]/10 via-[var(--primary)]/5 to-transparent;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider px-3 mb-1;
+  }
+}
+
+/* ─── Spinner animation ──────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* ─── Storage circle smooth transition ───────────────────────── */
+.storage-circle-path {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* ─── Alpine.js x-cloak ──────────────────────────────────────── */
+[x-cloak] { display: none !important; }
+
+/* ─── Modal backdrop ─────────────────────────────────────────── */
+.modal-backdrop {
+  @apply fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4;
+}
+.modal-panel {
+  @apply relative bg-[var(--card)] rounded-xl border border-[var(--border)]
+         shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto;
+}
+
+/* ─── Toast ──────────────────────────────────────────────────── */
+.toast-item {
+  @apply flex items-start gap-3 rounded-lg border p-4 shadow-lg text-sm min-w-[300px]
+         bg-[var(--card)] text-[var(--card-foreground)] border-[var(--border)];
+}

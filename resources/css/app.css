@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+@import "tailwindcss";
+
+/* ─── Dark mode via .dark class (Alpine.js toggles it on <html>) ── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Light/Dark CSS custom properties ──────────────────────────── */
+:root {
+  --pd-bg:                  oklch(1 0 0);
+  --pd-fg:                  oklch(0.145 0 0);
+  --pd-card:                oklch(1 0 0);
+  --pd-card-fg:             oklch(0.145 0 0);
+  --pd-primary:             oklch(0.205 0 0);
+  --pd-primary-fg:          oklch(0.985 0 0);
+  --pd-secondary:           oklch(0.97 0 0);
+  --pd-secondary-fg:        oklch(0.205 0 0);
+  --pd-muted:               oklch(0.97 0 0);
+  --pd-muted-fg:            oklch(0.556 0 0);
+  --pd-accent:              oklch(0.97 0 0);
+  --pd-accent-fg:           oklch(0.205 0 0);
+  --pd-destructive:         oklch(0.577 0.245 27.325);
+  --pd-destructive-fg:      oklch(0.985 0 0);
+  --pd-border:              oklch(0.922 0 0);
+  --pd-input:               oklch(0.922 0 0);
+  --pd-ring:                oklch(0.708 0 0);
+  --pd-radius:              0.625rem;
+}
+
+.dark {
+  --pd-bg:                  oklch(0.145 0 0);
+  --pd-fg:                  oklch(0.985 0 0);
+  --pd-card:                oklch(0.205 0 0);
+  --pd-card-fg:             oklch(0.985 0 0);
+  --pd-primary:             oklch(0.922 0 0);
+  --pd-primary-fg:          oklch(0.205 0 0);
+  --pd-secondary:           oklch(0.269 0 0);
+  --pd-secondary-fg:        oklch(0.985 0 0);
+  --pd-muted:               oklch(0.269 0 0);
+  --pd-muted-fg:            oklch(0.708 0 0);
+  --pd-accent:              oklch(0.269 0 0);
+  --pd-accent-fg:           oklch(0.985 0 0);
+  --pd-destructive:         oklch(0.704 0.191 22.216);
+  --pd-destructive-fg:      oklch(0.985 0 0);
+  --pd-border:              oklch(1 0 0 / 10%);
+  --pd-input:               oklch(1 0 0 / 15%);
+  --pd-ring:                oklch(0.556 0 0);
+}
+
+/* ─── Map pd vars to Tailwind @theme (inline = respects cascade) ── */
+@theme inline {
+  --color-background:           var(--pd-bg);
+  --color-foreground:           var(--pd-fg);
+  --color-card:                 var(--pd-card);
+  --color-card-foreground:      var(--pd-card-fg);
+  --color-primary:              var(--pd-primary);
+  --color-primary-foreground:   var(--pd-primary-fg);
+  --color-secondary:            var(--pd-secondary);
+  --color-secondary-foreground: var(--pd-secondary-fg);
+  --color-muted:                var(--pd-muted);
+  --color-muted-foreground:     var(--pd-muted-fg);
+  --color-accent:               var(--pd-accent);
+  --color-accent-foreground:    var(--pd-accent-fg);
+  --color-destructive:          var(--pd-destructive);
+  --color-destructive-foreground: var(--pd-destructive-fg);
+  --color-border:               var(--pd-border);
+  --color-input:                var(--pd-input);
+  --color-ring:                 var(--pd-ring);
+
+  --font-sans:    'Almarai', sans-serif;
+  --font-arabic:  'Almarai', sans-serif;
+
+  --radius-sm:  0.375rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.625rem;
+  --radius-xl:  0.875rem;
+  --radius-2xl: 1rem;
+}
+
+/* ─── Base styles ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  border-color: var(--pd-border);
+  box-sizing: border-box;
+}
+
+html { font-family: 'Almarai', sans-serif; }
+
+body {
+  background-color: var(--pd-bg);
+  color: var(--pd-fg);
+  font-family: 'Almarai', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--pd-muted-fg); border-radius: 3px; opacity: 0.5; }
+::-webkit-scrollbar-thumb:hover { background: var(--pd-fg); }
+
+/* ─── Alpine x-cloak ─────────────────────────────────────────────── */
+[x-cloak] { display: none !important; }
+
+/* ─── Storage circle animation ───────────────────────────────────── */
+.storage-circle-path { transition: stroke-dashoffset 1s ease-out; }
+
+/* ─── Spinner ────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* ════════════════════════════════════════════════════════════════════
+   COMPONENT LAYER
+═══════════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* Card */
+  .card {
+    background-color: var(--pd-card);
+    color: var(--pd-card-fg);
+    border-radius: var(--pd-radius);
+    border: 1px solid var(--pd-border);
+    padding: 1rem;
+  }
+
+  /* ── Buttons — base applied to every variant ─────────────────── */
+  :is(.btn, .btn-default, .btn-destructive, .btn-outline, .btn-secondary, .btn-ghost) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--pd-radius);   /* 0.625 rem */
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: 'Almarai', sans-serif;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s, border-color 0.15s;
+    padding: 0.5rem 1rem;
+    height: 2.25rem;
+  }
+  :is(.btn, .btn-default, .btn-destructive, .btn-outline, .btn-secondary, .btn-ghost):disabled,
+  :is(.btn, .btn-default, .btn-destructive, .btn-outline, .btn-secondary, .btn-ghost)[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  :is(.btn, .btn-default, .btn-destructive, .btn-outline, .btn-secondary, .btn-ghost):focus-visible {
+    outline: 2px solid var(--pd-ring);
+    outline-offset: 2px;
+  }
+
+  .btn-default {
+    background-color: var(--pd-primary);
+    color: var(--pd-primary-fg);
+  }
+  .btn-default:hover { opacity: 0.9; }
+
+  .btn-destructive {
+    background-color: var(--pd-destructive);
+    color: var(--pd-destructive-fg);
+  }
+  .btn-destructive:hover { opacity: 0.9; }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--pd-fg);
+    border-color: var(--pd-border);
+  }
+  .btn-outline:hover { background-color: var(--pd-accent); color: var(--pd-accent-fg); }
+
+  .btn-secondary {
+    background-color: var(--pd-secondary);
+    color: var(--pd-secondary-fg);
+  }
+  .btn-secondary:hover { opacity: 0.8; }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--pd-muted-fg);
+    padding: 0;
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+  .btn-ghost:hover { background-color: var(--pd-accent); color: var(--pd-fg); }
+
+  /* Size modifiers — always override padding/height, keep flex & radius */
+  .btn-sm { height: 2rem;  font-size: 0.75rem; padding: 0 0.75rem; }
+  .btn-lg { height: 2.75rem; font-size: 1rem;  padding: 0 1.5rem; }
+
+  /* Icon-only square button: works with any color variant */
+  .btn-icon {
+    padding: 0 !important;
+    height: 2.25rem;
+    width: 2.25rem;
+    border-radius: var(--pd-radius);
+  }
+
+  /* ── Form inputs ──────────────────────────────────────────────── */
+  .form-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--pd-input);
+    background-color: var(--pd-bg);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--pd-fg);
+    font-family: 'Almarai', sans-serif;
+    transition: all 0.15s;
+    outline: none;
+  }
+  .form-input::placeholder { color: var(--pd-muted-fg); }
+  .form-input:focus {
+    border-color: var(--pd-primary);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--pd-ring) 30%, transparent);
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pd-fg);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── Badges — base on every variant ──────────────────────────── */
+  :is(.badge, .badge-default, .badge-success, .badge-warning, .badge-destructive, .badge-info) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-default     { background: var(--pd-secondary); color: var(--pd-secondary-fg); }
+  .badge-success     { background: oklch(0.97 0.05 145); color: oklch(0.35 0.15 145); }
+  .badge-warning     { background: oklch(0.97 0.05 85);  color: oklch(0.4 0.15 65); }
+  .badge-destructive { background: oklch(0.97 0.04 25);  color: oklch(0.45 0.2 25); }
+  .badge-info        { background: oklch(0.97 0.03 240); color: oklch(0.4 0.15 240); }
+
+  .dark .badge-success     { background: oklch(0.3 0.08 145); color: oklch(0.7 0.15 145); }
+  .dark .badge-warning     { background: oklch(0.3 0.08 85);  color: oklch(0.7 0.15 65); }
+  .dark .badge-destructive { background: oklch(0.3 0.08 25);  color: oklch(0.7 0.15 25); }
+  .dark .badge-info        { background: oklch(0.3 0.05 240); color: oklch(0.7 0.15 240); }
+
+  /* ── Alerts — base on every variant ──────────────────────────── */
+  :is(.alert, .alert-error, .alert-success, .alert-warning, .alert-info) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    border-radius: var(--pd-radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .alert-error   { background: oklch(0.97 0.03 25);  color: oklch(0.45 0.2 25); }
+  .alert-success { background: oklch(0.97 0.05 145); color: oklch(0.35 0.15 145); }
+  .alert-warning { background: oklch(0.97 0.05 75);  color: oklch(0.4 0.15 65); }
+  .alert-info    { background: oklch(0.97 0.03 240); color: oklch(0.4 0.15 240); }
+
+  .dark .alert-error   { background: oklch(0.25 0.06 25);  color: oklch(0.75 0.15 25); }
+  .dark .alert-success { background: oklch(0.25 0.06 145); color: oklch(0.75 0.15 145); }
+  .dark .alert-warning { background: oklch(0.25 0.06 75);  color: oklch(0.75 0.15 65); }
+  .dark .alert-info    { background: oklch(0.25 0.04 240); color: oklch(0.75 0.15 240); }
+
+  /* ── Sidebar nav items ────────────────────────────────────────── */
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pd-muted-fg);
+    transition: all 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .sidebar-item:hover {
+    background-color: var(--pd-accent);
+    color: var(--pd-accent-fg);
+  }
+  .sidebar-item-active {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 0.5rem 0 0 0.5rem;
+    border-right: 4px solid var(--pd-primary);
+    background-color: color-mix(in oklch, var(--pd-primary) 10%, transparent);
+    color: var(--pd-primary);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* ── Glassmorphism card ───────────────────────────────────────── */
+  .glass-card {
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in oklch, var(--pd-primary) 20%, transparent);
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--pd-primary) 10%, transparent),
+      color-mix(in oklch, var(--pd-primary) 5%, transparent),
+      transparent
+    );
+  }
+
+  /* ── Section title ────────────────────────────────────────────── */
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--pd-muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── Toast ────────────────────────────────────────────────────── */
+  .toast-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--pd-border);
+    padding: 1rem;
+    box-shadow: 0 10px 25px oklch(0 0 0 / 15%);
+    font-size: 0.875rem;
+    min-width: 280px;
+    background-color: var(--pd-card);
+    color: var(--pd-card-fg);
+  }
+}
